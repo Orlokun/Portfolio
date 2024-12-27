@@ -12,7 +12,8 @@ outputs:
     - "HTML"
     - "RSS"
 
-Paginate: 3
+pagination: 
+  pagerSize: 3
 enableRobotsTXT: true
 # disqusShortname: your-disqus-shortname
 # googleAnalytics: G-MEASUREMENT_ID
@@ -177,12 +178,30 @@ params:
         - "Rider"
         - "Perforce"
         - "Google Sheets API"
+        - "Jira"
+        - "Confluence"
+        - "Miro"
 
   # Experience
   experience:
     enable: true
     # title: "Custom Name"
     items:
+      - job: "Narrative Designer"
+        company: "Gala Games"
+        companyUrl: "https://globant.com"
+        date: "May 2024 - Dic 2024"
+        featuredLink:
+          enable: true
+          name: "View the project"
+          url: "https://mirandus.game"
+        content: |
+          During most of 2024 I worked on the narrative design of Mirandus, an MMORPG based on the Gala blockchain. In this role I collaborated with a multidisciplinary teams to create game lore, characters and maps, and manage the development cadence of game content.
+
+          - Recovered base lore elements to develop a core narrative setup for an MMORPG universe.
+          - Created content for three bosses and nineteen maps.
+          - Took ownership of content development pipelines to organize the game levels deployment from narrative conception to production.
+      
       - job: "Game Developer, Jr. Adv."
         company: "Globant"
         companyUrl: "https://globant.com"
