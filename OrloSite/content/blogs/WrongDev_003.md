@@ -32,7 +32,7 @@ How could I elaborate the many gifts he left me? The many words, ideas, and simp
 
 <div style="text-align: center">
 <br></br>
-<img src="/images/writing/ChiuminAct.jpg" alt="drawing" height="550" width="350" />
+<img src="/images/writing/chiuminAct.jpg" alt="drawing" height="550" width="350" />
 </div>
 <br></br>
 
