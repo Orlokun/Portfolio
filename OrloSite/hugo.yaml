@@ -1,4 +1,4 @@
-baseURL: "https://hugo-profile.netlify.app"
+baseURL: "https://orloguerrerofarias.com"
 languageCode: "en-us"
 title: "Orlando Guerrero: Creative Portfolio"
 theme: hugo-profile
@@ -44,7 +44,17 @@ Menus:
       name: Research
       title: Research
       url: /research
-      weight: 2
+      weight: 3    
+    - identifier: reviews
+      name: Reviews
+      title: Reviews
+      url: /reviews
+      weight: 4
+    - identifier: writing
+      name: Writing
+      title: Writing
+      url: /writing
+      weight: 5
     #Dropdown menu
     # - identifier: dropdown
     #   title: Example dropdown menu
