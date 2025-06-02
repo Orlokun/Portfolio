@@ -25,7 +25,9 @@ Gods and Robots, by Adrienne Mayor, addresses the fundamental role of technologi
 <img src="/images/writing/pandoraVase.jpg" alt="drawing" height="480" width="420" />
 </div>
 <br></br>
-Adrienne Mayor shows a beautiful thread between the material technology and techniques used in antiquity – the analysis of vases and archaeological material is both beautiful and informative—and the speculative devices used in the mythological imagery of the Greek culture. It’s a wonderful achievement of the book to display the complexity and depth of ancient technology and science. Also, to show how the same questions and problems around it today can be traced back so many centuries.
+Adrienne Mayor shows a beautiful thread between the material technology and techniques used in antiquity – the analysis of vases and archaeological material is both beautiful and informative—and the speculative devices used in the mythological imagery of the Greek culture. It’s a wonderful achievement of the book to display the lost relation between ancient technology, mythology, and science. Much of the materials are now lost, and we can't but to wonder about the manuscripts with inventions and tragedies now lost to time.  
+
+The myth of Talos is probably the most iconic account of this thread. Talos was a giant automaton made of bronze, created by Hephaestus to protect the island of Crete. The myth tells us how the god of technique made him with a single vein of _ichor_, the divine blood of the gods, running through his body. Talos, probably imagined on the bases of the Giants of Mont'e Prama, was a guardian, a protector, and a symbol of the power of Haephestus technological devices. According to Apollodorus, the death of Talos was caused by Medea, who tricked him into removing the protection that kept his ichor inside. Talos basically was programmed with a bug. However not any bug, but the most human of them. Medea promised immortality to the giant, the rest we know.
 <br></br>
 <div style="text-align: center">
 <br></br>

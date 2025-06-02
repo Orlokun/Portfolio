@@ -40,21 +40,16 @@ Menus:
       title: Games
       url: /games
       weight: 2
-    - identifier: research
-      name: Research
-      title: Research
-      url: /research
-      weight: 3    
     - identifier: reviews
       name: Reviews
       title: Reviews
       url: /reviews
-      weight: 4
+      weight: 3
     - identifier: writing
       name: Writing
       title: Writing
       url: /writing
-      weight: 5
+      weight: 4
     #Dropdown menu
     # - identifier: dropdown
     #   title: Example dropdown menu

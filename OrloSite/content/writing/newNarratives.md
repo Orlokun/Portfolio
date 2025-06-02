@@ -17,7 +17,7 @@ toc:
 
 After completing my Bs. degree in Letters, I co-authored an artice on how games were using meta-narrative structures and opaque mediated experiences to engage the player in respect to the design and creation process of the game itself. 
 
-The article was published the 2016 in the ['Diseña'](https://revistadisena.uc.cl/index.php/Disena/article/view/33271/25899) issue number 10 with the collaboration of Pablo Chiuminatto. 
+The article was published the 2016 in the ['Diseña'](https://revistadisena.uc.cl/index.php/Disena/article/view/33271/25899) magazine, issue number 10 with the collaboration with the academic, visual artist, and curator, [Pablo Chiuminatto](https://es.wikipedia.org/wiki/Pablo_Chiuminatto). 
 
 - See the article in spanish [Here](https://revistadisena.uc.cl/index.php/Disena/article/view/33271/25899)
 

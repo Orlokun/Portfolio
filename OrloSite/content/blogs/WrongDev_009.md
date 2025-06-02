@@ -14,8 +14,6 @@ toc:
 ---
 <div style="text-align: justify">
 
-# Improvements
-
 ## What happened?
 
 The last couple of weeks it has been hard to keep up the writing. Besides this I am writing an essay about games and narrative systems. The narrative side of this game is also taking a lot of my writing energy. However, it's important to maintain the rhythm as much as possible.
