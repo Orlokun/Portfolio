@@ -1,0 +1,78 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Orlo.Web</RootNamespace>
+
+    <!-- Where the Hugo sources live. Posts stay authored as markdown there, and the build
+         turns them into the static JSON this app fetches. -->
+    <HugoSiteDirectory>$(MSBuildThisFileDirectory)..\..\OrloSite</HugoSiteDirectory>
+    <GeneratedContentDirectory>$(MSBuildThisFileDirectory)wwwroot\content</GeneratedContentDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="8.0.31" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="8.0.31" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Orlo.Content\Orlo.Content.csproj" />
+    <ProjectReference Include="..\Orlo.Games\Orlo.Games.csproj" />
+  </ItemGroup>
+
+  <!-- Generated content is a build output, not a source: it is reproducible from
+       OrloSite/ and so is kept out of git. -->
+  <ItemGroup>
+    <Content Remove="wwwroot\content\**" />
+    <None Remove="wwwroot\content\**" />
+  </ItemGroup>
+
+  <!--
+    Regenerates the site's content from the Hugo sources, then registers the results as static
+    web assets.
+
+    Two details matter here. The wwwroot glob is expanded when the project is evaluated, which
+    is before this target runs, so files written by the generator are invisible unless they are
+    added by hand. And the static web asset pipeline matches candidates against the relative
+    pattern "wwwroot/**", so the items have to be added with project-relative paths.
+  -->
+  <Target Name="GenerateSiteContent"
+          Condition="'$(SkipSiteContentGeneration)' != 'true'"
+          Inputs="@(HugoSource)"
+          Outputs="$(GeneratedContentDirectory)\index.json">
+
+    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)..\Orlo.ContentGen\Orlo.ContentGen.csproj&quot; -c $(Configuration) --no-launch-profile -- &quot;$(HugoSiteDirectory)&quot; &quot;$(GeneratedContentDirectory)&quot;"
+          StandardOutputImportance="high" />
+  </Target>
+
+  <Target Name="IncludeGeneratedSiteContent"
+          DependsOnTargets="GenerateSiteContent"
+          BeforeTargets="ResolveProjectStaticWebAssets">
+    <ItemGroup>
+      <Content Include="wwwroot\content\**\*" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Re-run generation whenever a Hugo source changes. -->
+  <ItemGroup>
+    <HugoSource Include="$(HugoSiteDirectory)\hugo.yaml" />
+    <HugoSource Include="$(HugoSiteDirectory)\content\**\*.md" />
+  </ItemGroup>
+
+  <!--
+    Serves the existing Hugo static files straight from OrloSite/static, so images and
+    documents keep their current URLs (/images/..., /fav.png) and nothing is duplicated on
+    disk or in git. Link is what places each file at its published path.
+
+    The excluded directory is a saved Confluence page — several megabytes of vendor
+    JavaScript that no post references.
+  -->
+  <ItemGroup>
+    <Content Include="$(HugoSiteDirectory)\static\**\*"
+             Exclude="$(HugoSiteDirectory)\static\**\*Confluence_files\**\*;$(HugoSiteDirectory)\static\**\*Confluence.html"
+             Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

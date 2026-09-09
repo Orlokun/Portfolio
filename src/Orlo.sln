@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orlo.Content", "Orlo.Content\Orlo.Content.csproj", "{3248F694-F3A4-4714-A97B-3640039ADA6C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orlo.ContentGen", "Orlo.ContentGen\Orlo.ContentGen.csproj", "{D9C9D238-DB2A-44D8-855F-A65EEBA8EEE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orlo.Games", "Orlo.Games\Orlo.Games.csproj", "{D6B4ADFE-EEF0-4303-A108-821693F289BD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Orlo.Web", "Orlo.Web\Orlo.Web.csproj", "{2EE99FFD-DEF7-48E2-AFCF-01F2C5269054}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3248F694-F3A4-4714-A97B-3640039ADA6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3248F694-F3A4-4714-A97B-3640039ADA6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3248F694-F3A4-4714-A97B-3640039ADA6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3248F694-F3A4-4714-A97B-3640039ADA6C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D9C9D238-DB2A-44D8-855F-A65EEBA8EEE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D9C9D238-DB2A-44D8-855F-A65EEBA8EEE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D9C9D238-DB2A-44D8-855F-A65EEBA8EEE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D9C9D238-DB2A-44D8-855F-A65EEBA8EEE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D6B4ADFE-EEF0-4303-A108-821693F289BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6B4ADFE-EEF0-4303-A108-821693F289BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D6B4ADFE-EEF0-4303-A108-821693F289BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D6B4ADFE-EEF0-4303-A108-821693F289BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2EE99FFD-DEF7-48E2-AFCF-01F2C5269054}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2EE99FFD-DEF7-48E2-AFCF-01F2C5269054}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2EE99FFD-DEF7-48E2-AFCF-01F2C5269054}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2EE99FFD-DEF7-48E2-AFCF-01F2C5269054}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

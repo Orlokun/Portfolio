@@ -1,0 +1,107 @@
+@page "/blogs/{Slug}"
+@page "/games/{Slug}"
+@page "/reviews/{Slug}"
+@page "/writing/{Slug}"
+@inject SiteContent Content
+@inject NavigationManager Nav
+
+<PageTitle>@(_meta?.Title ?? "Post")</PageTitle>
+
+@if (_loading)
+{
+    <p class="loading">Loading…</p>
+}
+else if (_meta is null || _body is null)
+{
+    <PageNotFound />
+}
+else
+{
+    <article class="post">
+        <header class="post__header">
+            <h1 class="post__title">@_meta.Title</h1>
+            <p class="post__meta">
+                <time datetime="@_meta.Date.ToString("yyyy-MM-dd")">@_meta.Date.ToString("MMM d, yyyy")</time>
+                <span class="card__dot">&middot;</span>
+                <span>@_meta.ReadTimeMinutes min read</span>
+                @if (!string.IsNullOrWhiteSpace(_meta.Author))
+                {
+                    <span class="card__dot">&middot;</span>
+                    <span>@_meta.Author</span>
+                }
+            </p>
+
+            @if (_meta.Tags.Count > 0)
+            {
+                <ul class="tags">
+                    @foreach (var tag in _meta.Tags)
+                    {
+                        <li class="tag">@tag</li>
+                    }
+                </ul>
+            }
+
+            <div class="post__links">
+                @if (!string.IsNullOrWhiteSpace(_meta.FeaturedLink))
+                {
+                    <a class="btn btn--ghost" href="@_meta.FeaturedLink" target="_blank" rel="noopener noreferrer">
+                        @(string.IsNullOrWhiteSpace(_meta.FeaturedName) ? "Demo" : _meta.FeaturedName)
+                    </a>
+                }
+                @if (!string.IsNullOrWhiteSpace(_meta.GithubLink))
+                {
+                    <a class="btn btn--ghost" href="@_meta.GithubLink" target="_blank" rel="noopener noreferrer">
+                        Source
+                    </a>
+                }
+            </div>
+        </header>
+
+        @if (_game is not null)
+        {
+            @* A post can embed a playable build by naming it in the 'game' front matter key. *@
+            <GameSurface Game="_game" />
+        }
+
+        @if (_meta.Toc && _body.Toc.Count > 0)
+        {
+            <nav class="toc" aria-label="Table of contents">
+                <p class="toc__title">Contents</p>
+                <ul>
+                    @foreach (var entry in _body.Toc)
+                    {
+                        <li class="toc__level-@entry.Level"><a href="#@entry.Id">@entry.Text</a></li>
+                    }
+                </ul>
+            </nav>
+        }
+
+        <div class="prose">@((MarkupString)_body.Html)</div>
+
+        <footer class="post__footer">
+            <a class="btn btn--ghost" href="@Section">Back to @Section</a>
+        </footer>
+    </article>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private PostMeta? _meta;
+    private PostBody? _body;
+    private GameEntry? _game;
+    private bool _loading = true;
+
+    private string Section => new Uri(Nav.Uri).AbsolutePath.Trim('/').Split('/')[0];
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        var section = Section;
+
+        _meta = await Content.GetMetaAsync(section, Slug);
+        _body = _meta is null ? null : await Content.GetPostAsync(section, Slug);
+        _game = GameCatalog.Find(_meta?.GameId);
+        _loading = false;
+    }
+}

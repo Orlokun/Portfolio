@@ -1,0 +1,194 @@
+@page "/"
+@inject SiteContent Content
+
+<PageTitle>@(_config?.Title ?? "Orlando Guerrero")</PageTitle>
+
+@if (_config is null)
+{
+    <p class="loading">Loading…</p>
+}
+else
+{
+    @if (_config.Hero.Enable)
+    {
+        <section class="hero">
+            <div class="hero__text">
+                <p class="hero__intro">@_config.Hero.Intro</p>
+                <h1 class="hero__title">@_config.Hero.Title</h1>
+                <p class="hero__subtitle">@_config.Hero.Subtitle</p>
+                <p class="hero__content">@_config.Hero.Content</p>
+
+                <div class="hero__actions">
+                    @if (_config.Hero.Button is { } button)
+                    {
+                        <a class="btn" href="@button.Url"
+                           download="@(button.Download ? "" : null)"
+                           target="@(button.NewPage ? "_blank" : null)"
+                           rel="@(button.NewPage ? "noopener noreferrer" : null)">
+                            @button.Name
+                        </a>
+                    }
+
+                    @foreach (var link in _config.Hero.SocialLinks)
+                    {
+                        <a class="icon-link" href="@link.Url" target="_blank" rel="noopener noreferrer"
+                           aria-label="@link.Icon">
+                            <Icon Name="@link.Icon" />
+                        </a>
+                    }
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(_config.Hero.Image))
+            {
+                <div class="hero__image @(_config.Hero.RoundImage ? "hero__image--round" : "")">
+                    <img src="@_config.Hero.Image" alt="@_config.Hero.Title" />
+                </div>
+            }
+        </section>
+    }
+
+    @if (_config.About.Enable)
+    {
+        <section class="section" id="about">
+            <h2 class="section__title">@_config.About.Title</h2>
+            <div class="about">
+                <div class="about__text">
+                    @((MarkupString)_config.About.Content)
+
+                    @if (_config.About.SkillsEnable)
+                    {
+                        <p class="about__skills-title">@_config.About.SkillsTitle</p>
+                        <ul class="tags">
+                            @foreach (var skill in _config.About.Skills)
+                            {
+                                <li class="tag">@skill</li>
+                            }
+                        </ul>
+                    }
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(_config.About.Image))
+                {
+                    <div class="about__image">
+                        <img src="@_config.About.Image" alt="" loading="lazy" />
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    @if (_latest.Count > 0)
+    {
+        <section class="section" id="latest">
+            <h2 class="section__title">Latest</h2>
+            <div class="grid">
+                @foreach (var post in _latest)
+                {
+                    <PostCard Post="post" />
+                }
+            </div>
+        </section>
+    }
+
+    @if (_config.Experience.Enable)
+    {
+        <section class="section" id="experience">
+            <h2 class="section__title">
+                @(string.IsNullOrWhiteSpace(_config.Experience.Title) ? "Experience" : _config.Experience.Title)
+            </h2>
+            <ol class="timeline">
+                @foreach (var item in _config.Experience.Items)
+                {
+                    <li class="timeline__item">
+                        <div class="timeline__head">
+                            <h3 class="timeline__role">@item.Job</h3>
+                            <p class="timeline__org">
+                                @if (!string.IsNullOrWhiteSpace(item.CompanyUrl))
+                                {
+                                    <a href="@item.CompanyUrl" target="_blank" rel="noopener noreferrer">@item.Company</a>
+                                }
+                                else
+                                {
+                                    @item.Company
+                                }
+                            </p>
+                            <p class="timeline__date">@item.Date</p>
+                        </div>
+                        <div class="prose">@((MarkupString)item.Content)</div>
+                        @if (item.FeaturedLink is { } link)
+                        {
+                            <a class="btn btn--ghost" href="@link.Url" target="_blank" rel="noopener noreferrer">
+                                @(string.IsNullOrWhiteSpace(link.Name) ? "View the project" : link.Name)
+                            </a>
+                        }
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+
+    @if (_config.Education.Enable)
+    {
+        <section class="section" id="education">
+            <h2 class="section__title">
+                @(string.IsNullOrWhiteSpace(_config.Education.Title) ? "Education" : _config.Education.Title)
+            </h2>
+            <ol class="timeline">
+                @foreach (var item in _config.Education.Items)
+                {
+                    <li class="timeline__item">
+                        <div class="timeline__head">
+                            <h3 class="timeline__role">@item.Title</h3>
+                            <p class="timeline__org">
+                                @if (!string.IsNullOrWhiteSpace(item.SchoolUrl))
+                                {
+                                    <a href="@item.SchoolUrl" target="_blank" rel="noopener noreferrer">@item.SchoolName</a>
+                                }
+                                else
+                                {
+                                    @item.SchoolName
+                                }
+                            </p>
+                            <p class="timeline__date">
+                                @item.Date
+                                @if (!string.IsNullOrWhiteSpace(item.Gpa))
+                                {
+                                    <span class="timeline__gpa">GPA @item.Gpa</span>
+                                }
+                            </p>
+                        </div>
+                        <div class="prose">@((MarkupString)item.Content)</div>
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+
+    @if (_config.Contact.Enable)
+    {
+        <section class="section section--narrow" id="contact">
+            <h2 class="section__title">
+                @(string.IsNullOrWhiteSpace(_config.Contact.Title) ? "Get in touch" : _config.Contact.Title)
+            </h2>
+            <p class="lede">@_config.Contact.Content</p>
+            <a class="btn" href="mailto:@_config.Contact.Email">
+                @(string.IsNullOrWhiteSpace(_config.Contact.ButtonName) ? "Mail me" : _config.Contact.ButtonName)
+            </a>
+        </section>
+    }
+}
+
+@code {
+    private const int LatestCount = 3;
+
+    private SiteConfig? _config;
+    private IReadOnlyList<PostMeta> _latest = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _config = await Content.GetConfigAsync();
+        var index = await Content.GetIndexAsync();
+        _latest = index.Posts.Take(LatestCount).ToList();
+    }
+}

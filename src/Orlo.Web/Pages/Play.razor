@@ -1,0 +1,37 @@
+@page "/play"
+
+<PageTitle>Playable</PageTitle>
+
+<section class="section">
+    <h1 class="section__title">Playable</h1>
+    <p class="lede">
+        Small games that run in the browser. Each one is a C# class compiled to WebAssembly and
+        drawn on a canvas — no plugin, no server, no download.
+    </p>
+
+    @if (GameCatalog.All.Count == 0)
+    {
+        <p class="lede">Nothing here yet.</p>
+    }
+    else
+    {
+        <div class="grid">
+            @foreach (var game in GameCatalog.All)
+            {
+                <article class="card card--game">
+                    <div class="card__body">
+                        <h2 class="card__title"><a href="play/@game.Id">@game.Title</a></h2>
+                        <p class="card__excerpt">@game.Description</p>
+                        <ul class="tags">
+                            @foreach (var control in game.Controls)
+                            {
+                                <li class="tag">@control</li>
+                            }
+                        </ul>
+                        <a class="btn" href="play/@game.Id">Play</a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

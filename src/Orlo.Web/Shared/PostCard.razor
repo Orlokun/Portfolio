@@ -1,0 +1,41 @@
+@* One post in a section listing. *@
+
+<article class="card">
+    @if (!string.IsNullOrWhiteSpace(Post.Image))
+    {
+        <a class="card__media" href="@Post.Url.TrimStart('/')">
+            <img src="@Post.Image" alt="" loading="lazy" />
+        </a>
+    }
+
+    <div class="card__body">
+        <div class="card__meta">
+            <time datetime="@Post.Date.ToString("yyyy-MM-dd")">@Post.Date.ToString("MMM d, yyyy")</time>
+            <span class="card__dot">&middot;</span>
+            <span>@Post.ReadTimeMinutes min read</span>
+        </div>
+
+        <h2 class="card__title">
+            <a href="@Post.Url.TrimStart('/')">@Post.Title</a>
+        </h2>
+
+        @if (!string.IsNullOrWhiteSpace(Post.Description))
+        {
+            <p class="card__excerpt">@Post.Description</p>
+        }
+
+        @if (Post.Badges.Count > 0 || Post.Tags.Count > 0)
+        {
+            <ul class="tags">
+                @foreach (var tag in Post.Badges.Count > 0 ? Post.Badges : Post.Tags)
+                {
+                    <li class="tag">@tag</li>
+                }
+            </ul>
+        }
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public PostMeta Post { get; set; } = default!;
+}

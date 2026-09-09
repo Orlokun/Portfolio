@@ -1,0 +1,31 @@
+@page "/play/{Id}"
+
+<PageTitle>@(_game?.Title ?? "Play")</PageTitle>
+
+@if (_game is null)
+{
+    <PageNotFound />
+}
+else
+{
+    <section class="section">
+        <h1 class="section__title">@_game.Title</h1>
+        <p class="lede">@_game.Description</p>
+
+        @* Keyed on the id so navigating between games rebuilds the surface rather than
+           handing a running loop a different game. *@
+        <GameSurface @key="_game.Id" Game="_game" />
+
+        <div class="section__more">
+            <a class="btn btn--ghost" href="play">All games</a>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter] public string Id { get; set; } = "";
+
+    private GameEntry? _game;
+
+    protected override void OnParametersSet() => _game = GameCatalog.Find(Id);
+}

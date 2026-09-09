@@ -1,0 +1,57 @@
+@inherits LayoutComponentBase
+@inject SiteContent Content
+
+<div class="page">
+    <header class="navbar @(_config?.Navbar.StickyNavBar == true ? "navbar--sticky" : "")">
+        <nav class="navbar__inner">
+            <a class="navbar__brand" href="">@(_config?.Navbar.BrandName ?? "Orlo")</a>
+
+            <button class="navbar__toggle" type="button" aria-label="Toggle navigation"
+                    aria-expanded="@_menuOpen" @onclick="() => _menuOpen = !_menuOpen">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="navbar__links @(_menuOpen ? "is-open" : "")">
+                @foreach (var item in _config?.Menu ?? [])
+                {
+                    <li>
+                        <NavLink href="@item.Url.TrimStart('/')" class="navbar__link" @onclick="CloseMenu">
+                            @item.Name
+                        </NavLink>
+                    </li>
+                }
+                <li>
+                    <NavLink href="play" class="navbar__link" @onclick="CloseMenu">Play</NavLink>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page__body">
+        @Body
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <span class="footer__name">@(_config?.Title ?? "")</span>
+            <div class="footer__social">
+                @foreach (var link in _config?.Footer.SocialNetworks ?? [])
+                {
+                    <a href="@link.Url" target="_blank" rel="noopener noreferrer" aria-label="@link.Icon">
+                        <Icon Name="@link.Icon" />
+                    </a>
+                }
+            </div>
+            <span class="footer__copyright">&copy; @DateTime.Now.Year &middot; @(_config?.Footer.Copyright ?? "")</span>
+        </div>
+    </footer>
+</div>
+
+@code {
+    private SiteConfig? _config;
+    private bool _menuOpen;
+
+    protected override async Task OnInitializedAsync() => _config = await Content.GetConfigAsync();
+
+    private void CloseMenu() => _menuOpen = false;
+}
