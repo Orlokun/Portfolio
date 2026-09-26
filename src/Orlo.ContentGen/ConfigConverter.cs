@@ -15,7 +15,7 @@ internal sealed class ConfigConverter(MarkdownPipeline markdown)
             Title = Yaml.Str(root, "title"),
             BaseUrl = Yaml.Str(root, "baseURL"),
             Description = Yaml.Str(p, "description"),
-            Favicon = Yaml.Str(p, "favicon"),
+            Favicon = AssetPath.Normalize(Yaml.Str(p, "favicon")),
             Navbar = new NavbarConfig
             {
                 BrandName = Yaml.Str(p, "navbar", "brandName"),
@@ -68,13 +68,13 @@ internal sealed class ConfigConverter(MarkdownPipeline markdown)
             Title = Yaml.Str(hero, "title"),
             Subtitle = Yaml.Str(hero, "subtitle"),
             Content = Yaml.Str(hero, "content"),
-            Image = Yaml.Str(hero, "image"),
+            Image = AssetPath.Normalize(Yaml.Str(hero, "image")),
             RoundImage = Yaml.Bool(hero, "bottomImage", "roundImage"),
             Button = Yaml.Bool(button, "enable")
                 ? new HeroButton
                 {
                     Name = Yaml.Str(button, "name"),
-                    Url = Yaml.Str(button, "url"),
+                    Url = AssetPath.Normalize(Yaml.Str(button, "url")),
                     Download = Yaml.Bool(button, "download"),
                     NewPage = Yaml.Bool(button, "newPage"),
                 }
@@ -92,8 +92,8 @@ internal sealed class ConfigConverter(MarkdownPipeline markdown)
         {
             Enable = Yaml.Bool(about, "enable"),
             Title = Yaml.Str(about, "title"),
-            Image = Yaml.Str(about, "image"),
-            Content = Markdown.ToHtml(Yaml.Str(about, "content"), markdown),
+            Image = AssetPath.Normalize(Yaml.Str(about, "image")),
+            Content = AssetPath.NormalizeHtml(Markdown.ToHtml(Yaml.Str(about, "content"), markdown)),
             SkillsEnable = Yaml.Bool(about, "skills", "enable"),
             SkillsTitle = Yaml.Str(about, "skills", "title"),
             Skills = Yaml.Strings(about, "skills", "items"),
@@ -116,7 +116,7 @@ internal sealed class ConfigConverter(MarkdownPipeline markdown)
                     Company = Yaml.Str(i, "company"),
                     CompanyUrl = Yaml.Str(i, "companyUrl"),
                     Date = Yaml.Str(i, "date"),
-                    Content = Markdown.ToHtml(Yaml.Str(i, "content"), markdown),
+                    Content = AssetPath.NormalizeHtml(Markdown.ToHtml(Yaml.Str(i, "content"), markdown)),
                     FeaturedLink = Yaml.Bool(link, "enable") && Yaml.Str(link, "url").Length > 0
                         ? new FeaturedLink { Name = Yaml.Str(link, "name"), Url = Yaml.Str(link, "url") }
                         : null,
@@ -139,7 +139,7 @@ internal sealed class ConfigConverter(MarkdownPipeline markdown)
                 SchoolUrl = Yaml.Str(i, "school", "url"),
                 Date = Yaml.Str(i, "date"),
                 Gpa = Yaml.Str(i, "GPA"),
-                Content = Markdown.ToHtml(Yaml.Str(i, "content"), markdown),
+                Content = AssetPath.NormalizeHtml(Markdown.ToHtml(Yaml.Str(i, "content"), markdown)),
             }).ToList(),
         };
     }

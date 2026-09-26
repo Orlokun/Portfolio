@@ -96,3 +96,26 @@ Two details worth knowing if you extend it:
 
 The canvas takes keyboard focus on click, which is deliberate: a game embedded in a blog post
 must not swallow the arrow keys while someone is scrolling past it.
+
+## Deploying
+
+`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push
+to `master`. The published output is plain static files, so hosting it costs nothing.
+
+The workflow sets `<base href>` for you. Without a custom domain, GitHub serves the site from
+`/<repo>/`, and a Blazor app has to know that; with a `CNAME` file present it uses the site
+root instead. Both are verified to work, so attaching a domain later needs no code change.
+
+Asset paths in content are stored base-relative (`images/x.png`, not `/images/x.png`) for the
+same reason — that is what lets the identical build work at a domain root and in a
+subdirectory.
+
+### Host limits worth knowing
+
+GitHub Pages allows a 1 GB site and has a soft bandwidth limit of 100 GB per month. The
+published site is ~90 MB, and 53 MB of that is two videos in `OrloSite/static/images/writing/`.
+That fits, but the videos dominate both the size and the bandwidth; moving them to a video
+host would take the site to roughly 35 MB.
+
+Cloudflare Pages is not an option while those videos are in the repo: it rejects any single
+file over 25 MiB, and `PovTest.mp4` is 37 MB.

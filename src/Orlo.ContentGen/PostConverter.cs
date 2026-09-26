@@ -29,7 +29,7 @@ internal sealed class PostConverter(MarkdownPipeline markdown, IDeserializer yam
         var slug = Path.GetFileNameWithoutExtension(path).ToLowerInvariant();
 
         var document = Markdown.Parse(body, markdown);
-        var html = Render(document);
+        var html = AssetPath.NormalizeHtml(Render(document));
 
         var meta = new PostMeta
         {
@@ -39,7 +39,7 @@ internal sealed class PostConverter(MarkdownPipeline markdown, IDeserializer yam
             Date = Yaml.Date(Yaml.Get(fm, "date")),
             Author = Yaml.Str(fm, "author"),
             Description = Yaml.Str(fm, "description"),
-            Image = Yaml.Str(fm, "image"),
+            Image = AssetPath.Normalize(Yaml.Str(fm, "image")),
             GithubLink = Yaml.Str(fm, "github_link"),
             Tags = Yaml.Strings(fm, "tags"),
             Badges = Yaml.Strings(fm, "badges"),

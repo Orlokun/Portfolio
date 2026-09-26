@@ -64,7 +64,9 @@
 
     private async Task LoadAsync()
     {
-        var section = new Uri(Nav.Uri).AbsolutePath.Trim('/').Split('/')[0];
+        // Relative to the app's base path, so this still reads "blogs" when the site is
+        // served from a subdirectory rather than a domain root.
+        var section = Nav.ToBaseRelativePath(Nav.Uri).Split('?')[0].Trim('/').Split('/')[0];
         if (section == _section && !_loading) return;
 
         _loading = true;

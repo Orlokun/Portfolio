@@ -1,0 +1,62 @@
+# Builds the Blazor site and publishes it to GitHub Pages.
+#
+# The site is static once published, so this is the whole deployment: no server to run and
+# nothing to pay for. Pushing to master is what makes the live site change.
+name: Deploy site
+
+on:
+  push:
+    branches: [master]
+  # Lets you redeploy by hand from the Actions tab without making a commit.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# A deploy already in flight is allowed to finish, so a half-published site is never served.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish
+        run: dotnet publish src/Orlo.Web -c Release -o dist
+
+      - name: Point the app at the right URL
+        # A Blazor app has to know the path it is served from. On a custom domain that is the
+        # site root; without one, GitHub serves the site under /<repo>/. Detect which applies
+        # from the CNAME file so both work with no hand-editing.
+        run: |
+          if [ -f dist/wwwroot/CNAME ]; then
+            BASE="/"
+          else
+            BASE="/${GITHUB_REPOSITORY#*/}/"
+          fi
+          echo "Serving from $BASE"
+          sed -i "s|<base href=\"/\" />|<base href=\"$BASE\" />|" \
+            dist/wwwroot/index.html dist/wwwroot/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/wwwroot
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

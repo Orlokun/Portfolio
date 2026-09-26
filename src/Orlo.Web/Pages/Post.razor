@@ -92,7 +92,10 @@ else
     private GameEntry? _game;
     private bool _loading = true;
 
-    private string Section => new Uri(Nav.Uri).AbsolutePath.Trim('/').Split('/')[0];
+    // Relative to the app's base path, so this still reads the section when the site is
+    // served from a subdirectory rather than a domain root.
+    private string Section =>
+        Nav.ToBaseRelativePath(Nav.Uri).Split('?')[0].Trim('/').Split('/')[0];
 
     protected override async Task OnParametersSetAsync()
     {

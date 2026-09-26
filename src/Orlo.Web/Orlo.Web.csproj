@@ -55,10 +55,17 @@
     </ItemGroup>
   </Target>
 
-  <!-- Re-run generation whenever a Hugo source changes. -->
+  <!--
+    Re-run generation whenever a Hugo source changes, or when the generator itself changes —
+    otherwise editing how content is produced leaves the previous output in place.
+  -->
   <ItemGroup>
     <HugoSource Include="$(HugoSiteDirectory)\hugo.yaml" />
     <HugoSource Include="$(HugoSiteDirectory)\content\**\*.md" />
+    <HugoSource Include="$(MSBuildThisFileDirectory)..\Orlo.ContentGen\**\*.cs"
+                Exclude="$(MSBuildThisFileDirectory)..\Orlo.ContentGen\bin\**;$(MSBuildThisFileDirectory)..\Orlo.ContentGen\obj\**" />
+    <HugoSource Include="$(MSBuildThisFileDirectory)..\Orlo.Content\**\*.cs"
+                Exclude="$(MSBuildThisFileDirectory)..\Orlo.Content\bin\**;$(MSBuildThisFileDirectory)..\Orlo.Content\obj\**" />
   </ItemGroup>
 
   <!--
