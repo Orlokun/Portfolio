@@ -163,6 +163,9 @@ h1, h2, h3 { line-height: 1.25; letter-spacing: -0.015em; }
 .timeline__org { margin: 0.15rem 0 0; font-weight: 600; color: var(--text-muted); }
 .timeline__date { margin: 0.15rem 0 0; color: var(--text-muted); font-size: 0.85rem; }
 .timeline__gpa { margin-left: 0.5rem; }
+.timeline__kind { margin-left: 0.6rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-weight: 600; }
+/* With no date before it the pill is the only thing on the line, so it starts flush left. */
+.timeline__kind--lead { margin-left: 0; }
 
 /* --------------------------------------------------------------------------- Prose */
 .post { max-width: var(--width-narrow); margin: 0 auto; padding: 3rem 0; }

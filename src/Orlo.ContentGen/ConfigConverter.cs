@@ -27,6 +27,7 @@ internal sealed class ConfigConverter(MarkdownPipeline markdown)
             About = ConvertAbout(p),
             Experience = ConvertExperience(p),
             Education = ConvertEducation(p),
+            Research = ConvertResearch(p),
             Contact = new ContactConfig
             {
                 Enable = Yaml.Bool(p, "contact", "enable"),
@@ -139,6 +140,25 @@ internal sealed class ConfigConverter(MarkdownPipeline markdown)
                 SchoolUrl = Yaml.Str(i, "school", "url"),
                 Date = Yaml.Str(i, "date"),
                 Gpa = Yaml.Str(i, "GPA"),
+                Content = AssetPath.NormalizeHtml(Markdown.ToHtml(Yaml.Str(i, "content"), markdown)),
+            }).ToList(),
+        };
+    }
+
+    private SectionConfig<ResearchItem> ConvertResearch(object? p)
+    {
+        var node = Yaml.Get(p, "research");
+        return new SectionConfig<ResearchItem>
+        {
+            Enable = Yaml.Bool(node, "enable"),
+            Title = Yaml.Str(node, "title"),
+            Items = Yaml.List(node, "items").Select(i => new ResearchItem
+            {
+                Title = Yaml.Str(i, "title"),
+                Venue = Yaml.Str(i, "venue"),
+                Date = Yaml.Str(i, "date"),
+                Kind = Yaml.Str(i, "kind"),
+                Url = Yaml.Str(i, "url"),
                 Content = AssetPath.NormalizeHtml(Markdown.ToHtml(Yaml.Str(i, "content"), markdown)),
             }).ToList(),
         };

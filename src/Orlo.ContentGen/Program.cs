@@ -49,7 +49,8 @@ if (File.Exists(configPath))
     var config = new ConfigConverter(markdown).Convert(root);
     WriteJson(Path.Combine(outDir, "site.json"), config, ContentJsonContext.Default.SiteConfig);
     Console.WriteLine($"content: site.json ({config.Menu.Count} menu items, " +
-                      $"{config.Experience.Items.Count} roles, {config.Education.Items.Count} degrees)");
+                      $"{config.Experience.Items.Count} roles, {config.Education.Items.Count} degrees, " +
+                      $"{config.Research.Items.Count} publications)");
 }
 else
 {

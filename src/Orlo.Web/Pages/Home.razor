@@ -128,6 +128,48 @@ else
         </section>
     }
 
+    @if (_config.Research.Enable)
+    {
+        <section class="section" id="research">
+            <h2 class="section__title">
+                @(string.IsNullOrWhiteSpace(_config.Research.Title) ? "Research" : _config.Research.Title)
+            </h2>
+            <ol class="timeline">
+                @foreach (var item in _config.Research.Items)
+                {
+                    <li class="timeline__item">
+                        <div class="timeline__head">
+                            @* The title carries the link: on a publication list, the thing you
+                               click to read is the work itself, not the journal. *@
+                            <h3 class="timeline__role">
+                                @if (!string.IsNullOrWhiteSpace(item.Url))
+                                {
+                                    <a href="@item.Url" target="_blank" rel="noopener noreferrer">@item.Title</a>
+                                }
+                                else
+                                {
+                                    @item.Title
+                                }
+                            </h3>
+                            @if (!string.IsNullOrWhiteSpace(item.Venue))
+                            {
+                                <p class="timeline__org">@item.Venue</p>
+                            }
+                            <p class="timeline__date">
+                                @item.Date
+                                @if (!string.IsNullOrWhiteSpace(item.Kind))
+                                {
+                                    <span class="timeline__kind @(string.IsNullOrWhiteSpace(item.Date) ? "timeline__kind--lead" : "")">@item.Kind</span>
+                                }
+                            </p>
+                        </div>
+                        <div class="prose">@((MarkupString)item.Content)</div>
+                    </li>
+                }
+            </ol>
+        </section>
+    }
+
     @if (_config.Education.Enable)
     {
         <section class="section" id="education">

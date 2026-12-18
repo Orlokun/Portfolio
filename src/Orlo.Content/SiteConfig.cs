@@ -18,6 +18,7 @@ public sealed class SiteConfig
     public AboutConfig About { get; set; } = new();
     public SectionConfig<ExperienceItem> Experience { get; set; } = new();
     public SectionConfig<EducationItem> Education { get; set; } = new();
+    public SectionConfig<ResearchItem> Research { get; set; } = new();
     public ContactConfig Contact { get; set; } = new();
     public FooterConfig Footer { get; set; } = new();
 }
@@ -102,6 +103,28 @@ public sealed class EducationItem
     public string SchoolUrl { get; set; } = "";
     public string Date { get; set; } = "";
     public string Gpa { get; set; } = "";
+    public string Content { get; set; } = "";
+}
+
+/// <summary>
+/// A single published work: a paper, an article, a translation or an edition.
+///
+/// <remarks>
+/// These were previously sub-bullets inside the education entries, which put them below five
+/// industry roles and three degrees. They are the strongest evidence on the site, so they get a
+/// section of their own.
+/// </remarks>
+/// </summary>
+public sealed class ResearchItem
+{
+    public string Title { get; set; } = "";
+    /// <summary>Journal, magazine or publisher the work appeared in.</summary>
+    public string Venue { get; set; } = "";
+    public string Date { get; set; } = "";
+    /// <summary>Short label, e.g. <c>Peer-reviewed paper</c>. Rendered beside the date.</summary>
+    public string Kind { get; set; } = "";
+    public string Url { get; set; } = "";
+    /// <summary>Optional note, rendered as HTML. The source is markdown in hugo.yaml.</summary>
     public string Content { get; set; } = "";
 }
 

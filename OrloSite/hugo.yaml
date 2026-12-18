@@ -423,6 +423,56 @@ params:
           name: "My academic record"
           url: "https://example.com"
 
+  # Research
+  # Published work. These used to live as sub-bullets inside the education entries, which put
+  # them below five industry roles and three degrees. Order is newest first, like the sections
+  # above. Leave a field empty and it is left out of the page rather than rendered blank.
+  research:
+    enable: true
+    title: "Research"
+    items:
+      - title: "Integrating a collaboration script and group awareness to support group regulation and emotions towards collaborative problem solving"
+        venue: "International Journal of Computer-Supported Collaborative Learning"
+        date: "2022"
+        kind: "Peer-reviewed paper"
+        url: "https://link.springer.com/article/10.1007/s11412-022-09362-0"
+
+      - title: "Using Automated Planning to Provide Feedback during Collaborative Problem-Solving"
+        venue: "International Journal of Artificial Intelligence in Education"
+        date: "2022"
+        kind: "Peer-reviewed paper"
+        url: "https://link.springer.com/article/10.1007/s40593-022-00321-2"
+
+      - title: "Assessing collaborative problem-solving skills among elementary school students"
+        venue: "Computers & Education"
+        date: "2021"
+        kind: "Peer-reviewed paper"
+        url: "https://www.sciencedirect.com/science/article/abs/pii/S0360131521001901"
+
+      - title: "Once upon a time, Narrative Games"
+        venue: "Diseña"
+        date: ""
+        kind: "Article"
+        url: "https://revistadisena.uc.cl/index.php/Disena/article/view/33271"
+        content: |
+          A brief article on games and meta narratives.
+
+      - title: "Don Quixote, a hispanicamerican edition"
+        venue: ""
+        date: ""
+        kind: "Edition"
+        url: "https://cervantesobservatorio.fas.harvard.edu/en/activities/lecture/el-quijote-una-version"
+        content: |
+          Worked as a collaborator on a new edition of Don Quixote in hispanicamerican spanish.
+
+      - title: "Philosophical meditations on poetry, by Alexander Baumgarten"
+        venue: "Orjikh Editores"
+        date: ""
+        kind: "Translation"
+        url: "https://www.orjikheditores.com/meditaciones"
+        content: |
+          Participated in the translation and co-authored the prologue of the edition.
+
   #Contact
   contact:
     enable: true
