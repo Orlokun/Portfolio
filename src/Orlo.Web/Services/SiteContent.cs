@@ -16,6 +16,23 @@ namespace Orlo.Web.Services;
 /// </remarks>
 public sealed class SiteContent(HttpClient http)
 {
+    /// <summary>
+    /// Cache-busting token for the generated JSON, stamped once per deployment.
+    /// </summary>
+    /// <remarks>
+    /// GitHub Pages serves static files with a ten-minute cache lifetime, during which a browser
+    /// will not even ask the server for a fresh copy. The generated content lives at fixed paths,
+    /// so a publish that changes only <c>hugo.yaml</c> or a post would otherwise reach returning
+    /// visitors late. Appending the app's version makes each deployment a distinct URL, which the
+    /// browser has no cached entry for. Caching is not disabled, only scoped to a deployment: the
+    /// URL is stable until the next publish, so repeat visits in between are still served locally.
+    /// The version comes from <c>-p:Version=</c> in the deploy workflow, and is 1.0.0.0 locally.
+    /// </remarks>
+    private static readonly string Version =
+        typeof(SiteContent).Assembly.GetName().Version?.ToString() ?? "dev";
+
+    private static string Bust(string path) => $"{path}?v={Version}";
+
     private readonly Dictionary<string, PostBody?> _bodies = new(StringComparer.OrdinalIgnoreCase);
     private Task<SiteConfig>? _config;
     private Task<ContentIndex>? _index;
@@ -35,7 +52,7 @@ public sealed class SiteContent(HttpClient http)
         PostBody? body;
         try
         {
-            body = await http.GetFromJsonAsync($"content/posts/{key}.json", ContentJsonContext.Default.PostBody);
+            body = await http.GetFromJsonAsync(Bust($"content/posts/{key}.json"), ContentJsonContext.Default.PostBody);
         }
         catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
         {
@@ -66,7 +83,7 @@ public sealed class SiteContent(HttpClient http)
     {
         try
         {
-            return await http.GetFromJsonAsync(url, typeInfo) ?? fallback;
+            return await http.GetFromJsonAsync(Bust(url), typeInfo) ?? fallback;
         }
         catch (Exception ex) when (ex is HttpRequestException or System.Text.Json.JsonException)
         {
