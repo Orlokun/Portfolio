@@ -449,25 +449,25 @@ params:
         kind: "Peer-reviewed paper"
         url: "https://www.sciencedirect.com/science/article/abs/pii/S0360131521001901"
 
-      - title: "Once upon a time, Narrative Games"
-        venue: "Diseña"
-        date: ""
-        kind: "Article"
-        url: "https://revistadisena.uc.cl/index.php/Disena/article/view/33271"
-        content: |
-          A brief article on games and meta narratives.
-
       - title: "Don Quixote, a hispanicamerican edition"
         venue: ""
-        date: ""
+        date: "2017"
         kind: "Edition"
-        url: "https://cervantesobservatorio.fas.harvard.edu/en/activities/lecture/el-quijote-una-version"
+        url: "https://www.jstor.org/stable/j.ctt1t6p84r"
         content: |
           Worked as a collaborator on a new edition of Don Quixote in hispanicamerican spanish.
 
+      - title: "Once upon a time, Narrative Games"
+        venue: "Diseña"
+        date: "2016"
+        kind: "Article"
+        url: "https://www.researchgate.net/publication/402012491_Erase_una_vez_juegos_que_narran"
+        content: |
+          A brief article on games and meta narratives.
+
       - title: "Philosophical meditations on poetry, by Alexander Baumgarten"
         venue: "Orjikh Editores"
-        date: ""
+        date: "2014"
         kind: "Translation"
         url: "https://www.orjikheditores.com/meditaciones"
         content: |
