@@ -208,30 +208,27 @@ params:
           - Performed as Software Engineer of later stage iteration. 
       - job: "Narrative Designer"
         company: "Gala Games"
-        companyUrl: "https://globant.com"
         date: "May 2024 - Dic 2025"
         featuredLink:
           enable: true
           name: "View the project"
-          url: "https://mirandus.game"
+          url: "https://play.mirandus.game/"
         content: |
           During most of 2024 I worked on the narrative design of Mirandus, an MMORPG based on the Gala blockchain. In this role I collaborated with a multidisciplinary teams to create game lore, characters and maps, and manage the development cadence of game content.
-
           - Recovered base lore elements to develop a core narrative setup for an MMORPG universe.
           - Created content for three bosses and nineteen maps.
           - Took ownership of content development pipelines to organize the game levels deployment from narrative conception to production.
       
       - job: "Game Developer, Jr. Adv."
         company: "Globant"
-        companyUrl: "https://globant.com"
+        companyUrl: "https://globant.com" 
         date: "Jul 2022 - Mar 2024"
         featuredLink:
           enable: true
           name: "View the project"
-          url: "https://www.ubisoft.com/es-es/game/xdefiant"
+          url: "https://en.wikipedia.org/wiki/XDefiant"
         content: | 
-          For almost two years I worked as a UI Game Engineer at the [xDefiant](https://www.ubisoft.com/es-es/game/xdefiant) project for Ubisoft.
-
+          For almost two years I worked as a UI Game Engineer at the [xDefiant](https://en.wikipedia.org/wiki/XDefiant) project for Ubisoft.
           - Collaborated with the team in Bug-fixing for release process meeting goals during sprints.
           - Collaborative remote work with teams across the world with professional English level proficiency.
           - Learned the [Snowdrop engine](https://www.massive.se/project/snowdrop-engine/) visual scripting tools to build small systems inside the Weapons XP progression and info screens, the UI scale system settings for CVAA requirements, and Font rendering inside the UI. 
@@ -242,7 +239,8 @@ params:
         date: "May 2021 - Jul 2022"
         featuredLink:
           enable: true
-          url: "https://niftygamesinc.com/nbaclash/"
+          name: "View the project"
+          url: "https://nfl-clash.en.uptodown.com/android"
         info:
           enable: true
           content: 
@@ -272,9 +270,6 @@ params:
         company: "Pontifical Catholic University of Chile"
         companyUrl: "https://www.uc.cl/"
         date: "Mar 2017 - Jul 2020"
-        featuredLink:
-          enable: true
-          url: "https://scholars.uc.cl/display/cbIIC1072"
         content: |
           During the Computer Science Ms, I had the opportunity to work as an instructor in the 'Hypermedia for Knowledge Exchange' lecture inside the Computer Sciences department. 
           This was essentially an introductory course of Media Theory for undergraduate students of the Literature and Linguistics department. 
@@ -375,6 +370,15 @@ params:
     # title: "Custom Name"
     index: false
     items:
+      - title: "MPhil, Digital Humanities"
+        school:
+          name: "University of Cambridge"
+          url: "https://www.cdh.cam.ac.uk/"
+        date: "2026-2027"
+        GPA: ""
+        content: |-
+          Thesis Project: Playing with revolutionary machines: A Game-based simulation approach towards Project Cybersyn using Large Language Models. 
+            
       - title: "Master of Science, Computer Science"
         school:
           name: "Pontifical Catholic University of Chile"
