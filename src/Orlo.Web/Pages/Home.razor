@@ -163,7 +163,10 @@ else
                                 }
                             </p>
                         </div>
-                        <div class="prose">@((MarkupString)item.Content)</div>
+                        @if (!string.IsNullOrWhiteSpace(item.Content))
+                        {
+                            <div class="prose">@((MarkupString)item.Content)</div>
+                        }
                     </li>
                 }
             </ol>
@@ -200,7 +203,10 @@ else
                                 }
                             </p>
                         </div>
-                        <div class="prose">@((MarkupString)item.Content)</div>
+                        @if (!string.IsNullOrWhiteSpace(item.Content))
+                        {
+                            <div class="prose">@((MarkupString)item.Content)</div>
+                        }
                     </li>
                 }
             </ol>

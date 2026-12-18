@@ -388,11 +388,6 @@ params:
         content: |-
           Thesis Project
             - Designed and developed a mobile 2D multiplayer platform game to develop collaborative problem-solving skills in primary students.
-
-          Investigation resulted in the publishing of three peer-reviewed papers. 
-            - Assessing collaborative problem-solving skills among elementary school students. [Computers & Education](https://www.sciencedirect.com/science/article/abs/pii/S0360131521001901)
-            - Integrating a collaboration script and group awareness to support group regulation and emotions towards collaborative problem solving. [International Journal of Computer-Supported Collaborative Learning](https://link.springer.com/article/10.1007/s11412-022-09362-0)
-            - Using Automated Planning to Provide Feedback during Collaborative Problem-Solving. [ International Journal of Artificial Intelligence in Education](https://link.springer.com/article/10.1007/s40593-022-00321-2)
       - title: "Bachelor in HispanicAmerican Literature and Linguistics"
         school:
           name: "Pontifical Catholic University of Chile"
@@ -404,20 +399,12 @@ params:
             - Universal Literature I
             - Literary Theory I
             - Internet, Culture and Society
-
-          Publishing
-            - Worked as collaborator for a [new edition of Don Quixote](https://cervantesobservatorio.fas.harvard.edu/en/activities/lecture/el-quijote-una-version) in hispanicamerican spanish. 
-            - Published [Once upon a time, Narrative Games](https://revistadisena.uc.cl/index.php/Disena/article/view/33271). A brief article on games and meta narratives for the 'Diseña' magazine. 
       - title: "Bachelor Philosophy"
         school:
           name: "Pontifical Catholic University of Chile"
           url: "https://filosofia.uc.cl/"
         date: "2013 - 2016"
         #GPA: "3.0 out of 4.0"
-        content: |-
-          Publishing
-            - Participated in the translation of '[Philosophical meditations on poetry](https://www.orjikheditores.com/meditaciones)' by Alexander Baumgarten.
-            - Co-Authored the prologue of said edition.
         featuredLink:
           enable: false
           name: "My academic record"
@@ -455,7 +442,7 @@ params:
         kind: "Edition"
         url: "https://www.jstor.org/stable/j.ctt1t6p84r"
         content: |
-          Worked as a collaborator on a new edition of Don Quixote in hispanicamerican spanish.
+          Worked as a collaborator on the edition.
 
       - title: "Once upon a time, Narrative Games"
         venue: "Diseña"
