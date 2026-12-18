@@ -258,8 +258,8 @@ params:
         info:
           enable: false
         featuredLink:
-          enable: true
-          url: "https://example.com"
+          enable: false
+          url: ""
         content: |
           My first job in the game industry was at Giant Monkey Robot as a Game QC Analyst.
 
