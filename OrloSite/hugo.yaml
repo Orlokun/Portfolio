@@ -170,7 +170,7 @@ params:
     title: "About Me"
     image: "/images/portrait_aysen.jpeg"
     content: |-
-      I am a game developer with a focus on game and narrative design. I have a background in computer science, literature, and philosophy. I have a profound interest in interaction design, game prototyping, and narrative design. I am currently working as a game developer at [Globant](https://www.globant.com/) for the [xDefiant](https://www.ubisoft.com/es-es/game/xdefiant) project. 
+      I am a game developer and researcher with a background in computer science, literature, and philosophy. I have a profound interest in interaction design, game prototyping, and narrative design. My research on games and collaborative learning has been published in three peer-reviewed papers. I am currently doing an MPhil in Digital Humanities at [Cambridge](https://www.cdh.cam.ac.uk/), where I am building a game-based simulation of [Project Cybersyn](https://en.wikipedia.org/wiki/Project_Cybersyn) with large language models.
     skills:
       enable: true
       title: "Here are a few tool and technologies I've been working with recently:"
