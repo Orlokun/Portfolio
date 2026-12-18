@@ -31,7 +31,9 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Publish
-        run: dotnet publish src/Orlo.Web -c Release -o dist
+        # The version is stamped into the assembly and used as the cache-busting token on the
+        # generated JSON, so each deployment serves those files from a URL no browser has cached.
+        run: dotnet publish src/Orlo.Web -c Release -o dist -p:Version=1.0.${{ github.run_number }}
 
       - name: Point the app at the right URL
         # A Blazor app has to know the path it is served from. On a custom domain that is the
