@@ -192,10 +192,24 @@ params:
     enable: true
     # title: "Custom Name"
     items:
+      - job: "Game Designer"
+        company: "IBM"
+        date: "Dic 2025 - Sept 2026"
+        featuredLink:
+          enable: false
+          name: "Unpublished"
+          url: ""
+        content: |
+          In 2026 I worked as the Product Owner for an educational game with financial literacy objectives. As an IBM consultant I assisted a large bank institution in the creation of an MVP that reached the production stage. 
+          - Managed the production team and collaborated with stakeholders to align product to client requirements.
+          - Performed as Narrative and Game Designer.
+          - MVP project from concept to production pipeline.
+          - Created content as map, characters, gameplay.
+          - Performed as Software Engineer of later stage iteration. 
       - job: "Narrative Designer"
         company: "Gala Games"
         companyUrl: "https://globant.com"
-        date: "May 2024 - Dic 2024"
+        date: "May 2024 - Dic 2025"
         featuredLink:
           enable: true
           name: "View the project"
