@@ -25,11 +25,16 @@ markup:
 
 Menus:
   main:
+    - identifier: products
+      name: Products
+      title: Products
+      url: /products
+      weight: 1
     - identifier: blogs
       name: Blog
       title: Blog
       url: /blogs
-      weight: 1
+      weight: 2
     #- identifier: gallery
     #  name: Gallery
     #  title: Blog posts
@@ -39,17 +44,17 @@ Menus:
       name: Games
       title: Games
       url: /games
-      weight: 2
+      weight: 3
     - identifier: reviews
       name: Reviews
       title: Reviews
       url: /reviews
-      weight: 3
+      weight: 4
     - identifier: writing
       name: Writing
       title: Writing
       url: /writing
-      weight: 4
+      weight: 5
     #Dropdown menu
     # - identifier: dropdown
     #   title: Example dropdown menu
