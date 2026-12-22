@@ -9,7 +9,7 @@ tags:
   - Python
   - SQL
 image: /images/products/calimaco/01-resumen-del-caso.webp
-description: "An application for law firms that does the repetitive part of a document review with rules the firm itself writes, tests and approves, and leaves to people what actually needs judgment."
+description: "An application for law firms that sorts a client's document delivery before anyone reads it. The firm writes the rules, and people decide what is uncertain."
 toc: true
 badges:
   - "Legal Tech"

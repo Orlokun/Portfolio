@@ -21,6 +21,14 @@ else
     <article class="post">
         <header class="post__header">
             <h1 class="post__title">@_meta.Title</h1>
+
+            @* Says what the thing is before the reader meets the contents box and the
+               article's own opening, which on a long piece can be several paragraphs in. *@
+            @if (!string.IsNullOrWhiteSpace(_meta.Description))
+            {
+                <p class="post__lede">@_meta.Description</p>
+            }
+
             <p class="post__meta">
                 <time datetime="@_meta.Date.ToString("yyyy-MM-dd")">@_meta.Date.ToString("MMM d, yyyy")</time>
                 <span class="card__dot">&middot;</span>
@@ -71,7 +79,7 @@ else
                 <ul>
                     @foreach (var entry in _body.Toc)
                     {
-                        <li class="toc__level-@entry.Level"><a href="#@entry.Id">@entry.Text</a></li>
+                        <li class="toc__level-@entry.Level"><a href="@($"{PagePath}#{entry.Id}")">@entry.Text</a></li>
                     }
                 </ul>
             </nav>
@@ -92,6 +100,14 @@ else
     private PostBody? _body;
     private GameEntry? _game;
     private bool _loading = true;
+
+    // index.html carries a <base href>, which Blazor needs. It also means a fragment-only
+    // href resolves against the base rather than against the current page, so a plain
+    // "#heading" in the table of contents navigates to the site root instead of scrolling.
+    // Carrying the page's own path keeps the link on the post, under a domain root and under
+    // a subdirectory alike.
+    private string PagePath =>
+        Nav.ToBaseRelativePath(Nav.Uri).Split('?')[0].Split('#')[0];
 
     // Relative to the app's base path, so this still reads the section when the site is
     // served from a subdirectory rather than a domain root.

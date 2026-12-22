@@ -8,7 +8,7 @@ tags:
   - AI
   - Game Design
 image: /images/writing/marrakech.jpg
-description: "Image of the board game Marrakech"
+description: ""
 toc: 
 ---
 <div style="text-align: justify">
