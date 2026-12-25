@@ -39,6 +39,10 @@ jobs:
         # A Blazor app has to know the path it is served from. On a custom domain that is the
         # site root; without one, GitHub serves the site under /<repo>/. Detect which applies
         # from the CNAME file so both work with no hand-editing.
+        #
+        # Every prerendered page carries the same <base href>, so the rewrite covers all of
+        # them, not just the shell. On a custom domain it is a no-op; without one it is what
+        # keeps the generated pages' links resolving under /<repo>/.
         run: |
           if [ -f dist/wwwroot/CNAME ]; then
             BASE="/"
@@ -46,8 +50,9 @@ jobs:
             BASE="/${GITHUB_REPOSITORY#*/}/"
           fi
           echo "Serving from $BASE"
-          sed -i "s|<base href=\"/\" />|<base href=\"$BASE\" />|" \
-            dist/wwwroot/index.html dist/wwwroot/404.html
+          find dist/wwwroot -name '*.html' -print0 \
+            | xargs -0 sed -i "s|<base href=\"/\" />|<base href=\"$BASE\" />|"
+          echo "Rewrote $(find dist/wwwroot -name '*.html' | wc -l) pages"
 
       - uses: actions/upload-pages-artifact@v3
         with:

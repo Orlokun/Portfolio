@@ -10,6 +10,11 @@
          turns them into the static JSON this app fetches. -->
     <HugoSiteDirectory>$(MSBuildThisFileDirectory)..\..\OrloSite</HugoSiteDirectory>
     <GeneratedContentDirectory>$(MSBuildThisFileDirectory)wwwroot\content</GeneratedContentDirectory>
+
+    <!-- Prerendered HTML, one file per route. A build output rather than a source, so it is
+         staged under obj/ and placed at its published path by IncludeGeneratedSiteContent. -->
+    <PrerenderDirectory>$(MSBuildThisFileDirectory)obj\prerender</PrerenderDirectory>
+    <PrerenderTemplate>$(MSBuildThisFileDirectory)wwwroot\index.html</PrerenderTemplate>
   </PropertyGroup>
 
   <ItemGroup>
@@ -43,7 +48,7 @@
           Inputs="@(HugoSource)"
           Outputs="$(GeneratedContentDirectory)\index.json">
 
-    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)..\Orlo.ContentGen\Orlo.ContentGen.csproj&quot; -c $(Configuration) --no-launch-profile -- &quot;$(HugoSiteDirectory)&quot; &quot;$(GeneratedContentDirectory)&quot;"
+    <Exec Command="dotnet run --project &quot;$(MSBuildThisFileDirectory)..\Orlo.ContentGen\Orlo.ContentGen.csproj&quot; -c $(Configuration) --no-launch-profile -- &quot;$(HugoSiteDirectory)&quot; &quot;$(GeneratedContentDirectory)&quot; &quot;$(PrerenderDirectory)&quot; &quot;$(PrerenderTemplate)&quot;"
           StandardOutputImportance="high" />
   </Target>
 
@@ -61,12 +66,38 @@
   -->
   <ItemGroup>
     <HugoSource Include="$(HugoSiteDirectory)\hugo.yaml" />
+    <HugoSource Include="$(PrerenderTemplate)" />
     <HugoSource Include="$(HugoSiteDirectory)\content\**\*.md" />
     <HugoSource Include="$(MSBuildThisFileDirectory)..\Orlo.ContentGen\**\*.cs"
                 Exclude="$(MSBuildThisFileDirectory)..\Orlo.ContentGen\bin\**;$(MSBuildThisFileDirectory)..\Orlo.ContentGen\obj\**" />
     <HugoSource Include="$(MSBuildThisFileDirectory)..\Orlo.Content\**\*.cs"
                 Exclude="$(MSBuildThisFileDirectory)..\Orlo.Content\bin\**;$(MSBuildThisFileDirectory)..\Orlo.Content\obj\**" />
   </ItemGroup>
+
+  <!--
+    Copies the prerendered pages over the published output.
+
+    This deliberately sits outside the static web asset pipeline. Those assets are resolved when
+    the project is evaluated, and giving generated files their published paths there needs
+    %(RecursiveDir) in a Link, which inside a target makes MSBuild batch the whole item group and
+    assign the wrong paths. Copying after publish states the mapping once, in a transform, and the
+    prerendered home page lands on index.html exactly as intended.
+
+    Only the published site needs this: under `dotnet run` the app routes in the browser, and
+    there is no crawler to serve.
+  -->
+  <Target Name="CopyPrerenderedPages"
+          AfterTargets="Publish"
+          Condition="'$(SkipSiteContentGeneration)' != 'true'">
+    <ItemGroup>
+      <PrerenderedPage Include="$(PrerenderDirectory)\**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(PrerenderedPage)"
+          DestinationFiles="@(PrerenderedPage->'$(PublishDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+
+    <Message Importance="high" Text="content: published @(PrerenderedPage->Count()) prerendered files" />
+  </Target>
 
   <!--
     Serves the existing Hugo static files straight from OrloSite/static, so images and
